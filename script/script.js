@@ -36,25 +36,37 @@ if ((!(isNaN(etá_passeggero)) && !(isNaN(km_viaggio))) && etá_passeggero > 0) 
 
 const tariffa_base = 0.21;
 const submit_btn = document.querySelector('#submit_btn');
+const form_biglietto = document.querySelector('#form_biglietto');
 const prezzo_biglietto_bambino = 0;
 const discount_for_minor = 0.2;
 const discount_for_senior = 0.4;
 let ticket_price;
 let ticket_price_discounted;
 
+function distance_validator(distance) {
+    if (isNaN(distance)){
+        distance = '';
+        return alert('usare solo numeri per indicare la distanza del viaggio')
+    }else if(distance < 1){
+        return alert('la distanza del viaggio é troppo breve ti conviene camminare che ti fa bene');
+    }else{
+        return true;
+    }
+}
+
 function price_calc(age, distance) {
     ticket_price = distance * tariffa_base;
-    if (age === 'child') {
+    if (age === 'child' && distance_validator(distance)=== true) {
         return console.log('i bambini sotto i 4 anni non pagano il biglietto');
-    } else if (age === 'minor') {
+    } else if (age === 'minor' && distance_validator(distance)=== true) {
         ticket_price_discounted = ticket_price - (ticket_price * discount_for_minor);
         const ticket_price_discounted_rounded = ticket_price_discounted.toFixed(2)
         return console.log(`il prezzo del biglietto é ${ticket_price_discounted_rounded}`);
-    } else if (age === 'senior') {
+    } else if (age === 'senior' && distance_validator(distance)=== true) {
         ticket_price_discounted = ticket_price - (ticket_price * discount_for_senior);
         const ticket_price_discounted_rounded = ticket_price_discounted.toFixed(2)
         return console.log(`il prezzo del biglietto é ${ticket_price_discounted_rounded}`);
-    } else {
+    } else if (distance_validator(distance)=== true){
         return console.log(`il prezzo del biglietto é ${ticket_price.toFixed(2)}`);
     }
 }
@@ -67,4 +79,4 @@ function info_collector(event) {
 }
 
 
-submit_btn.addEventListener('click',info_collector);
+form_biglietto.addEventListener('submit',info_collector);

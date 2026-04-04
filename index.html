@@ -13,15 +13,16 @@
 <body>
     <main class="container">
         <h1>Biglietto per il treno della speranza</h1>
-        <form class="row p-4 gap-3">
-            <div class="col-12 col-md-6">
+        <form id="form_biglietto">
+            <div class="row p-4 gap-3">
+                <div class="col-12 col-md-6">
                 <label for="trip_distance" class="form-label">Distanza viaggio (Km)</label>
-                <input required type="textd" class="form-control" id="trip_distance" />
+                <input required type="text" class="form-control" id="trip_distance" />
             </div>
             <div class="col-12 col-md-6">
                 <label for="age_select" class="form-label">Scegli l'eta del passegero</label>
                 <select required name="age" id="age_select" class="form-select">
-                    <option selected disabled>Scegli</option>
+                    <option value="" selected disabled>Scegli</option>
                     <option value="child">bambino sotto i 4 anni</option>
                     <option value="minor">minore sotto i 18 anni</option>
                     <option value="adult">adulto sotto i 65 anni</option>
@@ -30,6 +31,7 @@
             </div>
             <div class="col">
                 <button id="submit_btn" type="submit" class="btn btn-primary">Conferma</button>
+            </div>
             </div>
         </form>
     </main>
