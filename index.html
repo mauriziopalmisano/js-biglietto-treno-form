@@ -1,17 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>js-biglietto-treno-form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="stylesheet" href="./style/style.css" />
 </head>
+
 <body>
-    <main>
-        
+    <main class="container">
+        <h1>Biglietto per il treno della speranza</h1>
+        <form class="row p-4 gap-3">
+            <div class="col-12 col-md-6">
+                <label for="trip_distance" class="form-label">Distanza viaggio (Km)</label>
+                <input required type="textd" class="form-control" id="trip_distance" />
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="age_select" class="form-label">Scegli l'eta del passegero</label>
+                <select required name="age" id="age_select" class="form-select">
+                    <option selected disabled>Scegli</option>
+                    <option value="child">bambino sotto i 4 anni</option>
+                    <option value="minor">minore sotto i 18 anni</option>
+                    <option value="adult">adulto sotto i 65 anni</option>
+                    <option value="senior">adulto dai 65 </option>
+                </select>
+            </div>
+            <div class="col">
+                <button id="submit_btn" type="submit" class="btn btn-primary">Conferma</button>
+            </div>
+        </form>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
     <script src="./script/script.js"></script>
 </body>
+
 </html>
